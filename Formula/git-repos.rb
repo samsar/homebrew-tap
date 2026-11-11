@@ -5,21 +5,21 @@
 class GitRepos < Formula
   desc "Scan a directory of git repos and show status at a glance"
   homepage "https://github.com/samsar/git-repos"
-  version "1.2.4"
+  version "1.2.5"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/samsar/git-repos/releases/download/v1.2.4/git-repos_darwin_amd64.tar.gz"
-      sha256 "d08e0b65a3d537e7dd6519db8cb655bca536cb78b503f95b6be5e4aff291edb8"
+      url "https://github.com/samsar/git-repos/releases/download/v1.2.5/git-repos_darwin_amd64.tar.gz"
+      sha256 "b4be066b6bd2105c9402079b5e69112e7779ec70d95d13229d1eb368e52b1b4d"
 
       define_method(:install) do
         bin.install "git-repos"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/samsar/git-repos/releases/download/v1.2.4/git-repos_darwin_arm64.tar.gz"
-      sha256 "a383a9b27cc8884845d0b90ffdf084a1de08e0ffc4300ab25b396913846947c0"
+      url "https://github.com/samsar/git-repos/releases/download/v1.2.5/git-repos_darwin_arm64.tar.gz"
+      sha256 "124bfed3ce15957cafcc6cf6e760ac36ce5ae9fa4dfe2875ccac7348d6a2ae03"
 
       define_method(:install) do
         bin.install "git-repos"
@@ -29,15 +29,15 @@ class GitRepos < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/samsar/git-repos/releases/download/v1.2.4/git-repos_linux_amd64.tar.gz"
-      sha256 "2deffda17d084c29b78e350bf52ed1da25ec26faf99c47c8b6a05102dd863cc0"
+      url "https://github.com/samsar/git-repos/releases/download/v1.2.5/git-repos_linux_amd64.tar.gz"
+      sha256 "daa5f971e2520da83c4f06a7a21ce22680cb2024961a7b02b76f4a4b31436d07"
       define_method(:install) do
         bin.install "git-repos"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/samsar/git-repos/releases/download/v1.2.4/git-repos_linux_arm64.tar.gz"
-      sha256 "361b0a15a6f857f0a5f867df4fc92d073580c93939c1db168c9168b462413488"
+      url "https://github.com/samsar/git-repos/releases/download/v1.2.5/git-repos_linux_arm64.tar.gz"
+      sha256 "8fc1ada6f31e0363ff01b651a227c4ba06b1abd80f3e83ef1eb853dd8a75efcb"
       define_method(:install) do
         bin.install "git-repos"
       end
