@@ -5,13 +5,13 @@
 class Curio < Formula
   desc "Search everything you've bookmarked, locally, and let your AI tools use it"
   homepage "https://github.com/samsar/curio"
-  version "2.10.0"
+  version "2.11.0"
   license "Apache-2.0"
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/samsar/curio/releases/download/v2.10.0/curio_darwin_arm64.tar.gz"
-    sha256 "429809378f7c00a6037fb7dfdcfd0c75df8fcec2fa6120d2a6f744f2fd903ca3"
+    url "https://github.com/samsar/curio/releases/download/v2.11.0/curio_darwin_arm64.tar.gz"
+    sha256 "1dc9fbcd5bef3eec61c59e078f98121b24f8a0e79edd337cc5be37dbb2ca6ba0"
 
     define_method(:install) do
       bin.install "curio"
