@@ -5,15 +5,15 @@
 class Attn < Formula
   desc "One board for all your coding agents: which ones need you, and why"
   homepage "https://samsar.dev/attn/"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   depends_on "tmux"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/samsar/attn/releases/download/v0.2.0/attn_darwin_amd64.tar.gz"
-    sha256 "515fbe791102d9d77541b79c895c7bc1832ac236f9fec2ef0fd1b9a628f7d56d"
+    url "https://github.com/samsar/attn/releases/download/v0.3.0/attn_darwin_amd64.tar.gz"
+    sha256 "8770b9ee670881b0c53548a930eddff56ff0aabb1f8b8d0f4b938135e46dd53c"
 
     define_method(:install) do
       libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
@@ -22,8 +22,8 @@ class Attn < Formula
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/samsar/attn/releases/download/v0.2.0/attn_darwin_arm64.tar.gz"
-    sha256 "1b93fd2fa0c90e1afac8405197f1cd6daf15d489d8f406a28b5a43488b419353"
+    url "https://github.com/samsar/attn/releases/download/v0.3.0/attn_darwin_arm64.tar.gz"
+    sha256 "0ba45930c8e7d0269f62171838432f7b4a8d7c56d5ace27270ea7dc06e5678ef"
 
     define_method(:install) do
       libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
