@@ -5,43 +5,64 @@
 class Attn < Formula
   desc "One board for all your coding agents: which ones need you, and why"
   homepage "https://samsar.dev/attn/"
-  version "0.4.2"
+  version "0.5.0"
   license "Apache-2.0"
 
   depends_on "tmux"
-  depends_on :macos
 
-  if Hardware::CPU.intel?
-    url "https://github.com/samsar/attn/releases/download/v0.4.2/attn_darwin_amd64.tar.gz"
-    sha256 "21648f0140e68dc4cd1eb72338b0ed32fdfd5dc5b63974d2650460dc8e46e208"
+  on_macos do
+    if Hardware::CPU.intel?
+      url "https://github.com/samsar/attn/releases/download/v0.5.0/attn_darwin_amd64.tar.gz"
+      sha256 "2ad3ba625f78e04afc8001e862aca4f8628dbd5da2717b46fe3e64c92feeba85"
 
-    define_method(:install) do
-      libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
-      bin.install_symlink libexec/"attn"
-      prefix.install "LICENSES-tmux.txt"
+      define_method(:install) do
+        libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
+        bin.install_symlink libexec/"attn"
+        prefix.install "LICENSES-tmux.txt"
+      end
+    end
+    if Hardware::CPU.arm?
+      url "https://github.com/samsar/attn/releases/download/v0.5.0/attn_darwin_arm64.tar.gz"
+      sha256 "54963361deb8da88278a76e47ac41c133019983e9095a4be98402cc02d2be60f"
+
+      define_method(:install) do
+        libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
+        bin.install_symlink libexec/"attn"
+        prefix.install "LICENSES-tmux.txt"
+      end
     end
   end
-  if Hardware::CPU.arm?
-    url "https://github.com/samsar/attn/releases/download/v0.4.2/attn_darwin_arm64.tar.gz"
-    sha256 "505c308be68c19d02193190781474a68c16b7c76e4ce72d0126619b2083f5aac"
 
-    define_method(:install) do
-      libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
-      bin.install_symlink libexec/"attn"
-      prefix.install "LICENSES-tmux.txt"
+  on_linux do
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/samsar/attn/releases/download/v0.5.0/attn_linux_amd64.tar.gz"
+      sha256 "c2e23cf3caff6ca32991601bf49cf3e16071bb24b67e455b4bd32fd5ec7b603e"
+      define_method(:install) do
+        libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
+        bin.install_symlink libexec/"attn"
+        prefix.install "LICENSES-tmux.txt"
+      end
+    end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/samsar/attn/releases/download/v0.5.0/attn_linux_arm64.tar.gz"
+      sha256 "336905d10a3f669f8f6d7d42892247bf4f1bc40c88e9a818d008236304ebe87f"
+      define_method(:install) do
+        libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
+        bin.install_symlink libexec/"attn"
+        prefix.install "LICENSES-tmux.txt"
+      end
     end
   end
 
   def caveats
     <<~EOS
-      Tell Claude Code about attn, then check the install:
+      Connect attn to your coding agents, and open the board:
 
-        attn install hooks
-        attn doctor
+        attn setup
+        attn
 
-      To start attn at login: attn daemon install
-      Before you uninstall attn, run attn uninstall hooks, which puts
-      Claude's settings back.
+      Before you uninstall attn, run attn uninstall, which takes its hooks
+      out of your coding agents.
     EOS
   end
 
