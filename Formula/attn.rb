@@ -5,15 +5,15 @@
 class Attn < Formula
   desc "One board for all your coding agents: which ones need you, and why"
   homepage "https://samsar.dev/attn/"
-  version "0.6.1"
+  version "0.7.0"
   license "Apache-2.0"
 
   depends_on "tmux"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/samsar/attn/releases/download/v0.6.1/attn_darwin_amd64.tar.gz"
-      sha256 "1aa181827bfea6c276c1b4eb6d45967a1b717041f99297e6a56a69898f6fc806"
+      url "https://github.com/samsar/attn/releases/download/v0.7.0/attn_darwin_amd64.tar.gz"
+      sha256 "6c55f49d0c296bdba752c7f62564a3b0809ba52a5dbc244c046a52732cc37b61"
 
       define_method(:install) do
         libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
@@ -22,8 +22,8 @@ class Attn < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/samsar/attn/releases/download/v0.6.1/attn_darwin_arm64.tar.gz"
-      sha256 "07b63a5228e9659ab8c56f741f506cf59abeedc60610f53c1df6fa431048c586"
+      url "https://github.com/samsar/attn/releases/download/v0.7.0/attn_darwin_arm64.tar.gz"
+      sha256 "e8c40a36b0298fab34820ff3f13e6814c6f328e43242902e5875939139e19d21"
 
       define_method(:install) do
         libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
@@ -35,8 +35,8 @@ class Attn < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/samsar/attn/releases/download/v0.6.1/attn_linux_amd64.tar.gz"
-      sha256 "e4352f525597886058be4956f3f66382ad82e7e208ee62d7a2e6d6dd64619afd"
+      url "https://github.com/samsar/attn/releases/download/v0.7.0/attn_linux_amd64.tar.gz"
+      sha256 "f8f4087e3d8c3f71f34c0f28e5561debb46171c1307d7f7a6aa65a183a4c0a8c"
       define_method(:install) do
         libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
         bin.install_symlink libexec/"attn"
@@ -44,8 +44,8 @@ class Attn < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/samsar/attn/releases/download/v0.6.1/attn_linux_arm64.tar.gz"
-      sha256 "e61015e655fffee72db3cddaf64d97c9222499be99ccd0485e3351f20f99d51b"
+      url "https://github.com/samsar/attn/releases/download/v0.7.0/attn_linux_arm64.tar.gz"
+      sha256 "ae810d4954bb04e00749b29a0d287d7155f13670ef6f2bcf00532eb809a81379"
       define_method(:install) do
         libexec.install "attn", "attn-linux-amd64", "attn-linux-arm64"
         bin.install_symlink libexec/"attn"
